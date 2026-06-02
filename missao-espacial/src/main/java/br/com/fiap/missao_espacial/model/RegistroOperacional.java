@@ -1,39 +1,47 @@
 package br.com.fiap.missao_espacial.model;
 
 import jakarta.persistence.*;
-import lombok.Data;
 import java.time.LocalDateTime;
 
-// DEFINE A CLASSE COMO ENTIDADE DO BANCO DE DADOS
-@Data
 @Entity
 @Table(name = "tb_registros_operacionais")
 public class RegistroOperacional {
 
-    // CHAVE PRIMARIA COM GERACAO AUTOMATICA
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // IDENTIFICA O SENSOR OU MODULO COMPUTACIONAL
-    @Column(nullable = false)
-    private String nomeSensor;
-
-    // DESCREVE O EVENTO OU LEITURA ATUAL
     @Column(nullable = false)
     private String detalhesOperacionais;
 
-    // VERDADEIRO SE FOR UM ALERTA CRITICO
     @Column(nullable = false)
     private Boolean alertaCritico;
 
-    // REGISTRA O MOMENTO EXATO DA OCORRENCIA
     @Column(nullable = false, updatable = false)
     private LocalDateTime dataRegistro;
 
-    // DEFINE A DATA ATUAL ANTES DE SALVAR NO BANCO
+    @ManyToOne
+    @JoinColumn(name = "sensor_id", nullable = false)
+    private Sensor sensor;
+
     @PrePersist
     protected void onCreate() {
         dataRegistro = LocalDateTime.now();
     }
+
+    // --- GETTERS E SETTERS MANUAIS ---
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+
+    public String getDetalhesOperacionais() { return detalhesOperacionais; }
+    public void setDetalhesOperacionais(String detalhesOperacionais) { this.detalhesOperacionais = detalhesOperacionais; }
+
+    public Boolean getAlertaCritico() { return alertaCritico; }
+    public void setAlertaCritico(Boolean alertaCritico) { this.alertaCritico = alertaCritico; }
+
+    public LocalDateTime getDataRegistro() { return dataRegistro; }
+    public void setDataRegistro(LocalDateTime dataRegistro) { this.dataRegistro = dataRegistro; }
+
+    public Sensor getSensor() { return sensor; }
+    public void setSensor(Sensor sensor) { this.sensor = sensor; }
 }
